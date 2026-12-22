@@ -3,6 +3,7 @@ import {getAuth} from "firebase-admin/auth";
 import {getDataConnect} from "firebase-admin/data-connect";
 import {webcrypto} from "node:crypto";
 import {CallableRequest, HttpsError, onCall} from "firebase-functions/v2/https";
+import {error as logError} from "firebase-functions/logger";
 import {
   connectorConfig,
   createCustomer,
@@ -60,7 +61,16 @@ async function sendTemporaryPassword(
     }),
   });
   if (!response.ok) {
-    throw new HttpsError("internal", "Temporary password email could not be sent.");
+    const responseBody = await response.text();
+    logError("SendGrid temporary-password email failed", {
+      status: response.status,
+      body: responseBody,
+      recipientDomain: email.split("@")[1] || "",
+    });
+    throw new HttpsError(
+      "internal",
+      `Temporary password email could not be sent (SendGrid ${response.status}).`
+    );
   }
 }
 

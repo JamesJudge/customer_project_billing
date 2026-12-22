@@ -175,6 +175,7 @@ function CustomersPage() {
   const [customers, setCustomers] = useState([])
   const [form, setForm] = useState(emptyCustomer)
   const [editingId, setEditingId] = useState(null)
+  const [modalOpen, setModalOpen] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -198,6 +199,21 @@ function CustomersPage() {
       phoneNumber: customer.phoneNumber || '',
       companyName: customer.companyName || '',
     })
+    setModalOpen(true)
+  }
+
+  function openAddModal() {
+    setEditingId(null)
+    setForm(emptyCustomer)
+    setError('')
+    setModalOpen(true)
+  }
+
+  function closeModal() {
+    setModalOpen(false)
+    setEditingId(null)
+    setForm(emptyCustomer)
+    setError('')
   }
 
   async function submit(event) {
@@ -223,6 +239,7 @@ function CustomersPage() {
       }
       setForm(emptyCustomer)
       setEditingId(null)
+      setModalOpen(false)
       await load()
     } catch (submitError) {
       setError(submitError.message)
@@ -232,36 +249,40 @@ function CustomersPage() {
   }
 
   return (
-    <div className="management-layout">
-      <section className="panel">
-        <div className="panel-heading"><h2>{editingId ? 'Edit customer' : 'Add customer'}</h2></div>
-        <ErrorNotice error={error} />
-        <form className="data-form" onSubmit={submit}>
-          <label>Name<input required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} /></label>
-          <label>Email<input required type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} /></label>
-          <label>Company<input value={form.companyName} onChange={(event) => setForm({ ...form, companyName: event.target.value })} /></label>
-          <label>Phone<input value={form.phoneNumber} onChange={(event) => setForm({ ...form, phoneNumber: event.target.value })} /></label>
-          {!editingId && <p className="muted">A Firebase account and temporary password will be created and emailed automatically.</p>}
-          <div className="form-actions">
-            <button className="primary-button" type="submit" disabled={busy}>{editingId ? 'Save changes' : 'Add customer'}</button>
-            {editingId && <button type="button" onClick={() => { setEditingId(null); setForm(emptyCustomer) }}>Cancel</button>}
-          </div>
-        </form>
-      </section>
+    <div className="customers-layout">
       <section className="panel table-panel">
-        <div className="panel-heading"><h2>Customers</h2><button type="button" onClick={load}>Refresh</button></div>
+        <div className="panel-heading"><h2>Customers</h2><div className="table-actions"><button type="button" onClick={load}>Refresh</button><button className="primary-button" type="button" onClick={openAddModal}>Add customer</button></div></div>
         {customers.length === 0 ? <p className="muted">No customers found.</p> : (
           <div className="table-wrap"><table>
             <thead><tr><th>Name</th><th>Company</th><th>Email</th><th>UID</th><th></th></tr></thead>
             <tbody>{customers.map((customer) => (
               <tr key={customer.id}>
                 <td>{customer.name}</td><td>{customer.companyName || '—'}</td><td>{customer.email}</td>
-                <td className="uid">{customer.authId}</td><td><button type="button" onClick={() => edit(customer)}>Edit</button></td>
+                <td className="uid">{customer.authId}</td><td><button className="icon-button" type="button" onClick={() => edit(customer)} aria-label={`Edit ${customer.name}`} title="Edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z M13.5 6.5l4 4" /></svg></button></td>
               </tr>
             ))}</tbody>
           </table></div>
         )}
       </section>
+      {modalOpen && (
+        <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeModal() }}>
+          <section className="modal" role="dialog" aria-modal="true" aria-labelledby="customer-modal-title">
+            <div className="modal-heading"><h2 id="customer-modal-title">{editingId ? 'Edit customer' : 'Add customer'}</h2><button className="modal-close" type="button" onClick={closeModal} aria-label="Close">×</button></div>
+            <ErrorNotice error={error} />
+            <form className="data-form" onSubmit={submit}>
+              <label>Name<input required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} /></label>
+              <label>Email<input required type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} /></label>
+              <label>Company<input value={form.companyName} onChange={(event) => setForm({ ...form, companyName: event.target.value })} /></label>
+              <label>Phone<input value={form.phoneNumber} onChange={(event) => setForm({ ...form, phoneNumber: event.target.value })} /></label>
+              {!editingId && <p className="muted">A Firebase account and temporary password will be created and emailed automatically.</p>}
+              <div className="form-actions">
+                <button className="primary-button" type="submit" disabled={busy}>{editingId ? 'Save changes' : 'Add customer'}</button>
+                <button type="button" onClick={closeModal}>Cancel</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      )}
     </div>
   )
 }
@@ -664,6 +685,7 @@ function StaffAccountsPage() {
   const [accounts, setAccounts] = useState([])
   const [form, setForm] = useState({email: '', displayName: ''})
   const [editing, setEditing] = useState(null)
+  const [modalOpen, setModalOpen] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
   const [busy, setBusy] = useState(false)
@@ -703,6 +725,7 @@ function StaffAccountsPage() {
         setSuccess('Staff account created. Account credentials were emailed.')
       }
       setForm({email: '', displayName: ''})
+      setModalOpen(false)
       await load()
     } catch (submitError) {
       setError(submitError.message)
@@ -753,25 +776,29 @@ function StaffAccountsPage() {
   function edit(account) {
     setEditing(account)
     setForm({email: account.email, displayName: account.displayName})
+    setModalOpen(true)
+  }
+
+  function openAddModal() {
+    setEditing(null)
+    setForm({email: '', displayName: ''})
+    setError('')
+    setModalOpen(true)
+  }
+
+  function closeModal() {
+    setModalOpen(false)
+    setEditing(null)
+    setForm({email: '', displayName: ''})
+    setError('')
   }
 
   return (
     <div className="staff-accounts-layout">
-      <section className="panel">
-        <div className="panel-heading"><h2>{editing ? 'Edit staff account' : 'Add staff account'}</h2></div>
+      <section className="panel table-panel">
+        <div className="panel-heading"><h2>Staff accounts</h2><div className="table-actions"><button type="button" onClick={load}>Refresh</button><button className="primary-button" type="button" onClick={openAddModal}>Add staff account</button></div></div>
         <ErrorNotice error={error} />
         {success && <div className="notice">{success}</div>}
-        <form className="data-form" onSubmit={submit}>
-          <label>Name<input required value={form.displayName} onChange={(event) => setForm({...form, displayName: event.target.value})} /></label>
-          <label>Email<input required type="email" value={form.email} onChange={(event) => setForm({...form, email: event.target.value})} /></label>
-          <div className="form-actions">
-            <button className="primary-button" type="submit" disabled={busy}>{editing ? 'Save changes' : 'Add staff account'}</button>
-            {editing && <button type="button" onClick={() => {setEditing(null); setForm({email: '', displayName: ''})}}>Cancel</button>}
-          </div>
-        </form>
-      </section>
-      <section className="panel table-panel">
-        <div className="panel-heading"><h2>Staff accounts</h2><button type="button" onClick={load}>Refresh</button></div>
         {accounts.length === 0 ? <p className="muted">No staff accounts found.</p> : (
           <div className="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Actions</th></tr></thead><tbody>{accounts.map((account) => (
             <tr key={account.uid}><td>{account.displayName || '—'}</td><td>{account.email}</td><td>{account.disabled ? 'Disabled' : 'Active'}</td><td className="row-actions staff-action-buttons">
@@ -783,6 +810,22 @@ function StaffAccountsPage() {
           ))}</tbody></table></div>
         )}
       </section>
+      {modalOpen && (
+        <div className="modal-backdrop" role="presentation" onMouseDown={(event) => {if (event.target === event.currentTarget) closeModal()}}>
+          <section className="modal" role="dialog" aria-modal="true" aria-labelledby="staff-modal-title">
+            <div className="modal-heading"><h2 id="staff-modal-title">{editing ? 'Edit staff account' : 'Add staff account'}</h2><button className="modal-close" type="button" onClick={closeModal} aria-label="Close">×</button></div>
+            <ErrorNotice error={error} />
+            <form className="data-form" onSubmit={submit}>
+              <label>Name<input required value={form.displayName} onChange={(event) => setForm({...form, displayName: event.target.value})} /></label>
+              <label>Email<input required type="email" value={form.email} onChange={(event) => setForm({...form, email: event.target.value})} /></label>
+              <div className="form-actions">
+                <button className="primary-button" type="submit" disabled={busy}>{editing ? 'Save changes' : 'Add staff account'}</button>
+                <button type="button" onClick={closeModal}>Cancel</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      )}
     </div>
   )
 }

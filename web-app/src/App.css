@@ -168,6 +168,34 @@ th { color: #667085; font-size: 12px; text-transform: uppercase; letter-spacing:
   stroke-linejoin: round;
 }
 
+.customers-layout { width: 100%; }
+.customers-layout .table-panel { width: 100%; }
+.customers-layout .table-actions { display: flex; gap: 8px; align-items: center; }
+.customers-layout .table-actions .primary-button { width: auto; margin: 0; }
+.table-actions { display: flex; gap: 8px; align-items: center; }
+.table-actions .primary-button { width: auto; margin: 0; }
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(23, 32, 51, 0.55);
+}
+.modal {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  background: white;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 24px 70px rgba(23, 32, 51, 0.28);
+}
+.modal-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.modal-heading h2 { margin: 0; }
+.modal-close { width: 32px; height: 32px; border: 1px solid #cbd3e1; border-radius: 50%; background: white; color: #344054; font-size: 24px; line-height: 1; }
+
 .staff-accounts-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
