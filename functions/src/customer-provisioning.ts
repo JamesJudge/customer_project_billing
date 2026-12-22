@@ -106,7 +106,7 @@ export const provisionCustomerAccount = onCall(
     }
 
     try {
-      await createCustomer(dataConnect, {
+      const createdCustomer = await createCustomer(dataConnect, {
         name,
         email,
         authId: uid,
@@ -114,11 +114,13 @@ export const provisionCustomerAccount = onCall(
         companyName: typeof companyName === "string" ? companyName : null,
       });
       await sendTemporaryPassword(email, name, password);
+      const customerId =
+        createdCustomer.data.customer_insert?.id;
+      return {uid, customerId};
     } catch (error) {
       await getAuth().deleteUser(uid).catch(() => undefined);
       throw error;
     }
-    return {uid};
   }
 );
 

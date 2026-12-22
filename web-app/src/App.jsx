@@ -230,12 +230,23 @@ function CustomersPage() {
           companyName: form.companyName || null,
         })
       } else {
-        await httpsCallable(functions, 'provisionCustomerAccount')({
+        const result = await httpsCallable(functions, 'provisionCustomerAccount')({
           name: form.name,
           email: form.email,
           phoneNumber: form.phoneNumber || null,
           companyName: form.companyName || null,
         })
+        setCustomers((currentCustomers) => [
+          ...currentCustomers,
+          {
+            id: result.data.customerId || `pending-${result.data.uid || currentCustomers.length}`,
+            name: form.name,
+            email: form.email,
+            phoneNumber: form.phoneNumber || '',
+            companyName: form.companyName || '',
+            authId: result.data.uid || '',
+          },
+        ])
       }
       setForm(emptyCustomer)
       setEditingId(null)

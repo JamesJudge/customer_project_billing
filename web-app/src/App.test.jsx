@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -110,6 +110,41 @@ describe('staff front-end workflows', () => {
     expect(screen.getByRole('dialog', {name: 'Add customer'})).toBeInTheDocument()
     await user.click(screen.getByRole('button', {name: 'Close'}))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('refreshes the customer list after adding a customer', async () => {
+    const user = userEvent.setup()
+    mocks.callable.mockImplementation((name) => {
+      if (name === 'provisionCustomerAccount') {
+        return Promise.resolve({
+          data: {uid: 'uid-2', customerId: 'customer-2'},
+        })
+      }
+      return Promise.resolve({data: {}})
+    })
+    mocks.listCustomers
+      .mockResolvedValueOnce({
+        data: {customers: []},
+      })
+      .mockResolvedValue({
+        data: {customers: [{
+          id: 'customer-2',
+          name: 'Added Customer',
+          email: 'added@example.com',
+          phoneNumber: '',
+          companyName: 'Added Co',
+          authId: 'uid-2',
+        }]},
+      })
+    render(<App />)
+    await screen.findByText('No customers found.')
+    await user.click(screen.getByRole('button', {name: 'Add customer'}))
+    await user.type(screen.getByLabelText('Name'), 'Added Customer')
+    await user.type(screen.getByLabelText('Email'), 'added@example.com')
+    await user.type(screen.getByLabelText('Company'), 'Added Co')
+    const dialog = screen.getByRole('dialog', {name: 'Add customer'})
+    await user.click(within(dialog).getByRole('button', {name: 'Add customer'}))
+    await waitFor(() => expect(screen.getByText('Added Customer')).toBeInTheDocument())
   })
 
   it('opens edit customer modal and invokes guarded delete', async () => {
