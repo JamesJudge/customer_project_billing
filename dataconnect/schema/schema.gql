@@ -1,0 +1,68 @@
+type Customer @table {
+  name: String!
+  email: String!
+  authId: String!
+  phoneNumber: String
+  companyName: String
+}
+
+type Project @table {
+  title: String!
+  status: String!
+  customer: Customer!
+  description: String
+  startDate: Date
+  endDate: Date
+}
+
+type Milestone @table {
+  title: String!
+  dueDate: Date!
+  project: Project!
+  status: String!
+  description: String
+}
+
+type TimeEntry @table {
+  hours: Float!
+  date: Date!
+  workDescription: String!
+  project: Project
+  milestone: Milestone
+  hourlyRateApplied: Float
+}
+
+type Invoice @table {
+  totalAmount: Float!
+  status: String!
+  customer: Customer!
+  project: Project!
+  dueDate: Date
+  paidAt: Timestamp
+  currency: String
+  invoiceNumber: String
+  issuedAt: Timestamp
+  notes: String
+}
+
+type InvoiceLine @table {
+  invoice: Invoice!
+  description: String!
+  quantity: Float!
+  unitAmount: Float!
+  amount: Float!
+  timeEntry: TimeEntry
+}
+
+type Payment @table {
+  invoice: Invoice!
+  provider: String!
+  providerOrderId: String
+  providerCaptureId: String
+  status: String!
+  amount: Float!
+  currency: String!
+  payerId: String
+  createdAt: Timestamp
+  updatedAt: Timestamp
+}

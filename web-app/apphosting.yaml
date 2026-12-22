@@ -1,0 +1,44 @@
+runConfig:
+  minInstances: 0
+
+env:
+  - variable: VITE_FIREBASE_API_KEY
+    value: AIzaSyCRwZpAX9nXI74gHhYAjuAP9y-y1LJ3s8E
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: VITE_FIREBASE_AUTH_DOMAIN
+    value: customer-billing-1f396.firebaseapp.com
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: VITE_FIREBASE_PROJECT_ID
+    value: customer-billing-1f396
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: VITE_FIREBASE_APP_ID
+    value: 1:366828001458:web:c904bad631686dead711ab
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: VITE_FIREBASE_MESSAGING_SENDER_ID
+    value: "366828001458"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: VITE_FIREBASE_STORAGE_BUCKET
+    value: customer-billing-1f396.firebasestorage.app
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: VITE_USE_FIREBASE_EMULATORS
+    value: "false"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: VITE_PAYPAL_CLIENT_ID
+    value: AQqPgvIemvru12yTjpRGjxVl3PbU_QVbQP9atpcX8sgmr30zk2PTad9kG-1ndeQvyiwW8aYvuUvaMlAT
+    availability:
+      - BUILD
+      - RUNTIME

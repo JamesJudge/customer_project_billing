@@ -1,0 +1,251 @@
+mutation CreateCustomer($name: String!, $email: String!, $authId: String!, $phoneNumber: String, $companyName: String) @auth(level: USER) {
+  customer_insert(data: {
+    name: $name,
+    email: $email,
+    authId: $authId,
+    phoneNumber: $phoneNumber,
+    companyName: $companyName
+  })
+}
+
+mutation UpdateCustomer($id: UUID!, $name: String, $email: String, $authId: String, $phoneNumber: String, $companyName: String) @auth(level: USER) {
+  customer_update(id: $id, data: { name: $name, email: $email, authId: $authId, phoneNumber: $phoneNumber, companyName: $companyName })
+}
+
+mutation DeleteCustomer($id: UUID!) @auth(level: USER) {
+  customer_delete(id: $id)
+}
+
+query GetCustomer($id: UUID!) @auth(level: USER) {
+  customer(id: $id) {
+    name
+    email
+    authId
+  }
+}
+
+query GetCustomerByAuthId($authId: String!) @auth(level: USER) {
+  customers(where: { authId: { eq: $authId } }) {
+    id
+    name
+    email
+  }
+}
+
+query ListCustomers @auth(level: USER) {
+  customers {
+    id
+    name
+    email
+    phoneNumber
+    companyName
+    authId
+  }
+}
+
+mutation CreateProject($title: String!, $status: String!, $customerId: UUID!) @auth(level: USER) {
+  project_insert(data: { title: $title, status: $status, customerId: $customerId })
+}
+
+mutation UpdateProject($id: UUID!, $title: String, $status: String, $description: String, $startDate: Date, $endDate: Date) @auth(level: USER) {
+  project_update(id: $id, data: { title: $title, status: $status, description: $description, startDate: $startDate, endDate: $endDate })
+}
+
+mutation DeleteProject($id: UUID!) @auth(level: USER) {
+  project_delete(id: $id)
+}
+
+query GetProject($id: UUID!) @auth(level: USER) {
+  project(id: $id) {
+    title
+    status
+    customer { name }
+  }
+}
+
+query ListProjects @auth(level: USER) {
+  projects {
+    id
+    title
+    status
+    description
+    startDate
+    endDate
+    customer { id name }
+  }
+}
+
+mutation CreateMilestone($title: String!, $dueDate: Date!, $projectId: UUID!, $status: String!) @auth(level: USER) {
+  milestone_insert(data: { title: $title, dueDate: $dueDate, projectId: $projectId, status: $status })
+}
+
+mutation UpdateMilestone($id: UUID!, $title: String, $dueDate: Date, $status: String, $description: String) @auth(level: USER) {
+  milestone_update(id: $id, data: { title: $title, dueDate: $dueDate, status: $status, description: $description })
+}
+
+mutation DeleteMilestone($id: UUID!) @auth(level: USER) {
+  milestone_delete(id: $id)
+}
+
+query GetMilestone($id: UUID!) @auth(level: USER) {
+  milestone(id: $id) {
+    title
+    dueDate
+    status
+  }
+}
+
+query ListMilestones @auth(level: USER) {
+  milestones {
+    id
+    title
+    dueDate
+    status
+    description
+    project { id title }
+  }
+}
+
+mutation CreateTimeEntry($hours: Float!, $date: Date!, $workDescription: String!, $projectId: UUID, $milestoneId: UUID) @auth(level: USER) {
+  timeEntry_insert(data: {
+    hours: $hours,
+    date: $date,
+    workDescription: $workDescription,
+    projectId: $projectId,
+    milestoneId: $milestoneId
+  })
+}
+
+mutation UpdateTimeEntry($id: UUID!, $hours: Float) @auth(level: USER) {
+  timeEntry_update(id: $id, data: { hours: $hours })
+}
+
+mutation DeleteTimeEntry($id: UUID!) @auth(level: USER) {
+  timeEntry_delete(id: $id)
+}
+
+query GetTimeEntry($id: UUID!) @auth(level: USER) {
+  timeEntry(id: $id) {
+    hours
+    date
+    workDescription
+  }
+}
+
+query ListTimeEntries @auth(level: USER) {
+  timeEntries {
+    id
+    hours
+    date
+    workDescription
+    hourlyRateApplied
+    project { id title }
+    milestone { id title project { id title } }
+  }
+}
+
+mutation CreateInvoice($totalAmount: Float!, $status: String!, $customerId: UUID!, $projectId: UUID!, $dueDate: Date, $currency: String, $invoiceNumber: String, $notes: String) @auth(level: USER) {
+  invoice_insert(data: {
+    totalAmount: $totalAmount,
+    status: $status,
+    customerId: $customerId,
+    projectId: $projectId,
+    dueDate: $dueDate,
+    currency: $currency,
+    invoiceNumber: $invoiceNumber,
+    notes: $notes
+  })
+}
+
+mutation CreateInvoiceLine($invoiceId: UUID!, $description: String!, $quantity: Float!, $unitAmount: Float!, $amount: Float!, $timeEntryId: UUID) @auth(level: USER) {
+  invoiceLine_insert(data: {
+    invoiceId: $invoiceId,
+    description: $description,
+    quantity: $quantity,
+    unitAmount: $unitAmount,
+    amount: $amount,
+    timeEntryId: $timeEntryId
+  })
+}
+
+mutation UpdateInvoice($id: UUID!, $status: String, $paidAt: Timestamp) @auth(level: USER) {
+  invoice_update(id: $id, data: { status: $status, paidAt: $paidAt })
+}
+
+mutation CreatePayment($invoiceId: UUID!, $providerOrderId: String, $providerCaptureId: String, $status: String!, $amount: Float!, $currency: String!, $payerId: String) @auth(level: USER) {
+  payment_insert(data: {
+    invoiceId: $invoiceId,
+    provider: "PAYPAL",
+    providerOrderId: $providerOrderId,
+    providerCaptureId: $providerCaptureId,
+    status: $status,
+    amount: $amount,
+    currency: $currency,
+    payerId: $payerId
+  })
+}
+
+mutation DeleteInvoice($id: UUID!) @auth(level: USER) {
+  invoice_delete(id: $id)
+}
+
+query GetInvoice($id: UUID!) @auth(level: USER) {
+  invoice(id: $id) {
+    id
+    totalAmount
+    status
+    dueDate
+    currency
+    customer { id authId }
+    project { id title }
+  }
+}
+
+query ListInvoices @auth(level: USER) {
+  invoices {
+    id
+    totalAmount
+    status
+    dueDate
+    currency
+    invoiceNumber
+    customer { id name }
+    project { id title }
+  }
+}
+
+query MyProjects @auth(level: USER) {
+  projects(where: { customer: { authId: { eq_expr: "auth.uid" } } }) {
+    id
+    title
+    status
+    description
+    startDate
+    endDate
+    customer { id name }
+  }
+}
+
+query MyMilestones @auth(level: USER) {
+  milestones(where: { project: { customer: { authId: { eq_expr: "auth.uid" } } } }) {
+    id
+    title
+    dueDate
+    status
+    description
+    project { id title }
+  }
+}
+
+query MyInvoices @auth(level: USER) {
+  invoices(where: { customer: { authId: { eq_expr: "auth.uid" } } }) {
+    id
+    totalAmount
+    status
+    dueDate
+    currency
+    invoiceNumber
+    customer { id name }
+    project { id title }
+  }
+}

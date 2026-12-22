@@ -1,0 +1,79 @@
+mutation SeedDatabase @transaction {
+  customer_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      name: "Acme Corp",
+      email: "contact@acme.com",
+      authId: "auth_acme_001"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440002",
+      name: "Globex",
+      email: "info@globex.com",
+      authId: "auth_globex_002"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440003",
+      name: "Test Customer",
+      email: "test.customer@example.com",
+      authId: "K2864d6IQW09zuVF7U3THSiklTBl"
+    }
+  ])
+  project_insertMany(data: [
+    {
+      id: "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+      title: "Project Alpha",
+      status: "IN_PROGRESS",
+      customer: { id: "550e8400-e29b-41d4-a716-446655440001" }
+    },
+    {
+      id: "f47ac10b-58cc-4372-a567-0e02b2c3d480",
+      title: "Project Beta",
+      status: "PLANNED",
+      customer: { id: "550e8400-e29b-41d4-a716-446655440002" }
+    }
+  ])
+  milestone_insertMany(data: [
+    {
+      id: "b2a632e2-9d3e-4d43-8f08-f4b665392e21",
+      title: "Design Phase",
+      dueDate: "2024-12-01",
+      status: "COMPLETED",
+      project: { id: "f47ac10b-58cc-4372-a567-0e02b2c3d479" }
+    },
+    {
+      id: "b2a632e2-9d3e-4d43-8f08-f4b665392e22",
+      title: "Development Sprint",
+      dueDate: "2025-01-15",
+      status: "ON_TRACK",
+      project: { id: "f47ac10b-58cc-4372-a567-0e02b2c3d479" }
+    }
+  ])
+  timeEntry_insertMany(data: [
+    {
+      id: "a1b2c3d4-e5f6-4a5b-8c7d-9e0f1a2b3c4d",
+      hours: 8.5,
+      date: "2024-11-20",
+      workDescription: "UI Wireframes",
+      project: { id: "f47ac10b-58cc-4372-a567-0e02b2c3d479" },
+      milestone: { id: "b2a632e2-9d3e-4d43-8f08-f4b665392e21" }
+    },
+    {
+      id: "a1b2c3d4-e5f6-4a5b-8c7d-9e0f1a2b3c4e",
+      hours: 4.0,
+      date: "2024-11-21",
+      workDescription: "Database Schema Design",
+      project: { id: "f47ac10b-58cc-4372-a567-0e02b2c3d479" },
+      milestone: { id: "b2a632e2-9d3e-4d43-8f08-f4b665392e21" }
+    }
+  ])
+  invoice_insertMany(data: [
+    {
+      id: "d9e8f7a6-b5c4-4d3e-2f1a-0b9c8d7e6f5a",
+      totalAmount: 1500.0,
+      status: "ISSUED",
+      customer: { id: "550e8400-e29b-41d4-a716-446655440001" },
+      project: { id: "f47ac10b-58cc-4372-a567-0e02b2c3d479" }
+    }
+  ])
+}
