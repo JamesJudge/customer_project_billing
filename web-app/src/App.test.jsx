@@ -114,6 +114,24 @@ describe('staff front-end workflows', () => {
 
   it('opens edit customer modal and invokes guarded delete', async () => {
     const user = userEvent.setup()
+    mocks.listCustomers
+      .mockResolvedValueOnce({
+        data: {customers: [{
+          id: 'customer-1',
+          name: 'Test Customer',
+          email: 'customer@example.com',
+          phoneNumber: '555-0100',
+          companyName: 'Test Co',
+          authId: 'uid-1',
+        }]},
+      })
+      .mockResolvedValue({data: {customers: []}})
+    mocks.callable.mockImplementation((name) => {
+      if (name === 'deleteCustomerIfUnreferenced') {
+        return Promise.resolve({data: {deleted: true}})
+      }
+      return Promise.resolve({data: {}})
+    })
     render(<App />)
     await screen.findByText('Test Customer')
     await user.click(screen.getByRole('button', {name: 'Edit Test Customer'}))
@@ -123,6 +141,7 @@ describe('staff front-end workflows', () => {
       'deleteCustomerIfUnreferenced',
       {customerId: 'customer-1'}
     ))
+    await waitFor(() => expect(screen.queryByText('Test Customer')).not.toBeInTheDocument())
   })
 
   it('navigates to staff accounts and renders icon actions', async () => {

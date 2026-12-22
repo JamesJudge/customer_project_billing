@@ -252,10 +252,14 @@ function CustomersPage() {
     if (!editingId) return
     const customer = customers.find((item) => item.id === editingId)
     if (!window.confirm(`Delete ${customer?.name || 'this customer'}? This cannot be undone.`)) return
+    const deletedCustomerId = editingId
     setBusy(true)
     setError('')
     try {
       await httpsCallable(functions, 'deleteCustomerIfUnreferenced')({customerId: editingId})
+      setCustomers((currentCustomers) =>
+        currentCustomers.filter((item) => item.id !== deletedCustomerId)
+      )
       closeModal()
       await load()
     } catch (deleteError) {
