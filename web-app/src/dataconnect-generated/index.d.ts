@@ -98,6 +98,19 @@ export interface CreateTimeEntryVariables {
   milestoneId?: UUIDString | null;
 }
 
+export interface CustomerDeleteEligibilityData {
+  projects: ({
+    id: UUIDString;
+  } & Project_Key)[];
+  invoices: ({
+    id: UUIDString;
+  } & Invoice_Key)[];
+}
+
+export interface CustomerDeleteEligibilityVariables {
+  id: UUIDString;
+}
+
 export interface Customer_Key {
   id: UUIDString;
   __typename?: 'Customer_Key';
@@ -478,6 +491,18 @@ export const deleteCustomerRef: DeleteCustomerRef;
 
 export function deleteCustomer(vars: DeleteCustomerVariables): MutationPromise<DeleteCustomerData, DeleteCustomerVariables>;
 export function deleteCustomer(dc: DataConnect, vars: DeleteCustomerVariables): MutationPromise<DeleteCustomerData, DeleteCustomerVariables>;
+
+interface CustomerDeleteEligibilityRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: CustomerDeleteEligibilityVariables): QueryRef<CustomerDeleteEligibilityData, CustomerDeleteEligibilityVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: CustomerDeleteEligibilityVariables): QueryRef<CustomerDeleteEligibilityData, CustomerDeleteEligibilityVariables>;
+  operationName: string;
+}
+export const customerDeleteEligibilityRef: CustomerDeleteEligibilityRef;
+
+export function customerDeleteEligibility(vars: CustomerDeleteEligibilityVariables, options?: ExecuteQueryOptions): QueryPromise<CustomerDeleteEligibilityData, CustomerDeleteEligibilityVariables>;
+export function customerDeleteEligibility(dc: DataConnect, vars: CustomerDeleteEligibilityVariables, options?: ExecuteQueryOptions): QueryPromise<CustomerDeleteEligibilityData, CustomerDeleteEligibilityVariables>;
 
 interface GetCustomerRef {
   /* Allow users to create refs without passing in DataConnect */

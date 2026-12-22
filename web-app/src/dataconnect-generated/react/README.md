@@ -17,6 +17,7 @@ You can also follow the instructions from the [Data Connect documentation](https
 - [**Accessing the connector**](#accessing-the-connector)
   - [*Connecting to the local Emulator*](#connecting-to-the-local-emulator)
 - [**Queries**](#queries)
+  - [*CustomerDeleteEligibility*](#customerdeleteeligibility)
   - [*GetCustomer*](#getcustomer)
   - [*GetCustomerByAuthId*](#getcustomerbyauthid)
   - [*ListCustomers*](#listcustomers)
@@ -139,6 +140,94 @@ Here's a general overview of how to use the generated Query hooks in your code:
   - ***Special case:***  If the Query has all optional variables and you would like to provide an `options` argument to the Query hook function without providing any variables, you must pass `undefined` where you would normally pass the Query's variables, and then may provide the `options` argument.
 
 Below are examples of how to use the `example` connector's generated Query hook functions to execute each Query. You can also follow the examples from the [Data Connect documentation](https://firebase.google.com/docs/data-connect/web-sdk#operations-react-angular).
+
+## CustomerDeleteEligibility
+You can execute the `CustomerDeleteEligibility` Query using the following Query hook function, which is defined in [dataconnect-generated/react/index.d.ts](./index.d.ts):
+
+```javascript
+useCustomerDeleteEligibility(dc: DataConnect, vars: CustomerDeleteEligibilityVariables, options?: useDataConnectQueryOptions<CustomerDeleteEligibilityData>): UseDataConnectQueryResult<CustomerDeleteEligibilityData, CustomerDeleteEligibilityVariables>;
+```
+You can also pass in a `DataConnect` instance to the Query hook function.
+```javascript
+useCustomerDeleteEligibility(vars: CustomerDeleteEligibilityVariables, options?: useDataConnectQueryOptions<CustomerDeleteEligibilityData>): UseDataConnectQueryResult<CustomerDeleteEligibilityData, CustomerDeleteEligibilityVariables>;
+```
+
+### Variables
+The `CustomerDeleteEligibility` Query requires an argument of type `CustomerDeleteEligibilityVariables`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+
+```javascript
+export interface CustomerDeleteEligibilityVariables {
+  id: UUIDString;
+}
+```
+### Return Type
+Recall that calling the `CustomerDeleteEligibility` Query hook function returns a `UseQueryResult` object. This object holds the state of your Query, including whether the Query is loading, has completed, or has succeeded/failed, and any data returned by the Query, among other things.
+
+To check the status of a Query, use the `UseQueryResult.status` field. You can also check for pending / success / error status using the `UseQueryResult.isPending`, `UseQueryResult.isSuccess`, and `UseQueryResult.isError` fields.
+
+To access the data returned by a Query, use the `UseQueryResult.data` field. The data for the `CustomerDeleteEligibility` Query is of type `CustomerDeleteEligibilityData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+```javascript
+export interface CustomerDeleteEligibilityData {
+  projects: ({
+    id: UUIDString;
+  } & Project_Key)[];
+  invoices: ({
+    id: UUIDString;
+  } & Invoice_Key)[];
+}
+```
+
+To learn more about the `UseQueryResult` object, see the [TanStack React Query documentation](https://tanstack.com/query/v5/docs/framework/react/reference/useQuery).
+
+### Using `CustomerDeleteEligibility`'s Query hook function
+
+```javascript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, CustomerDeleteEligibilityVariables } from '@dataconnect/generated';
+import { useCustomerDeleteEligibility } from '@dataconnect/generated/react'
+
+export default function CustomerDeleteEligibilityComponent() {
+  // The `useCustomerDeleteEligibility` Query hook requires an argument of type `CustomerDeleteEligibilityVariables`:
+  const customerDeleteEligibilityVars: CustomerDeleteEligibilityVariables = {
+    id: ..., 
+  };
+
+  // You don't have to do anything to "execute" the Query.
+  // Call the Query hook function to get a `UseQueryResult` object which holds the state of your Query.
+  const query = useCustomerDeleteEligibility(customerDeleteEligibilityVars);
+  // Variables can be defined inline as well.
+  const query = useCustomerDeleteEligibility({ id: ..., });
+
+  // You can also pass in a `DataConnect` instance to the Query hook function.
+  const dataConnect = getDataConnect(connectorConfig);
+  const query = useCustomerDeleteEligibility(dataConnect, customerDeleteEligibilityVars);
+
+  // You can also pass in a `useDataConnectQueryOptions` object to the Query hook function.
+  const options = { staleTime: 5 * 1000 };
+  const query = useCustomerDeleteEligibility(customerDeleteEligibilityVars, options);
+
+  // You can also pass both a `DataConnect` instance and a `useDataConnectQueryOptions` object.
+  const dataConnect = getDataConnect(connectorConfig);
+  const options = { staleTime: 5 * 1000 };
+  const query = useCustomerDeleteEligibility(dataConnect, customerDeleteEligibilityVars, options);
+
+  // Then, you can render your component dynamically based on the status of the Query.
+  if (query.isPending) {
+    return <div>Loading...</div>;
+  }
+
+  if (query.isError) {
+    return <div>Error: {query.error.message}</div>;
+  }
+
+  // If the Query is successful, you can access the data returned using the `UseQueryResult.data` field.
+  if (query.isSuccess) {
+    console.log(query.data.projects);
+    console.log(query.data.invoices);
+  }
+  return <div>Query execution {query.isSuccess ? 'successful' : 'failed'}!</div>;
+}
+```
 
 ## GetCustomer
 You can execute the `GetCustomer` Query using the following Query hook function, which is defined in [dataconnect-generated/react/index.d.ts](./index.d.ts):

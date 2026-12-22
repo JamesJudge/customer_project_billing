@@ -4,6 +4,8 @@ import {CallableRequest, HttpsError, onCall} from "firebase-functions/v2/https";
 import {getDataConnect} from "firebase-admin/data-connect";
 import {
   connectorConfig,
+  customerDeleteEligibility,
+  deleteCustomer,
   getCustomerByAuthId,
   updateCustomer,
 } from "@dataconnect/admin-generated";
@@ -55,4 +57,22 @@ export const setStaffClaim = onCall(async (request) => {
   }
   await getAuth().setCustomUserClaims(uid, {staff});
   return {uid, staff};
+});
+
+export const deleteCustomerIfUnreferenced = onCall(async (request) => {
+  requireStaff(request);
+  const customerId = request.data?.customerId;
+  if (typeof customerId !== "string" || !customerId) {
+    throw new HttpsError("invalid-argument", "customerId is required.");
+  }
+  const eligibility = await customerDeleteEligibility(dataConnect, {id: customerId});
+  if (eligibility.data.projects.length > 0 ||
+      eligibility.data.invoices.length > 0) {
+    throw new HttpsError(
+      "failed-precondition",
+      "Customer cannot be deleted because projects or invoices are associated."
+    );
+  }
+  await deleteCustomer(dataConnect, {id: customerId});
+  return {deleted: true};
 });

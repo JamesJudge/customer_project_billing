@@ -28,7 +28,11 @@ setGlobalOptions({maxInstances: 10});
 
 export {capturePayPalOrder, createPayPalOrder} from "./paypal";
 export {paypalWebhook} from "./paypal";
-export {linkCustomerAccount, setStaffClaim} from "./account-access";
+export {
+  deleteCustomerIfUnreferenced,
+  linkCustomerAccount,
+  setStaffClaim,
+} from "./account-access";
 export {
   clearForcePasswordChange,
   provisionCustomerAccount,

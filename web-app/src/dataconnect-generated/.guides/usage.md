@@ -12,7 +12,7 @@ For each operation, there is a wrapper hook that can be used to call the operati
 
 Here are all of the hooks that get generated:
 ```ts
-import { useCreateCustomer, useUpdateCustomer, useDeleteCustomer, useGetCustomer, useGetCustomerByAuthId, useListCustomers, useCreateProject, useUpdateProject, useDeleteProject, useGetProject } from '@dataconnect/generated/react';
+import { useCreateCustomer, useUpdateCustomer, useDeleteCustomer, useCustomerDeleteEligibility, useGetCustomer, useGetCustomerByAuthId, useListCustomers, useCreateProject, useUpdateProject, useDeleteProject } from '@dataconnect/generated/react';
 // The types of these hooks are available in react/index.d.ts
 
 const { data, isPending, isSuccess, isError, error } = useCreateCustomer(createCustomerVars);
@@ -20,6 +20,8 @@ const { data, isPending, isSuccess, isError, error } = useCreateCustomer(createC
 const { data, isPending, isSuccess, isError, error } = useUpdateCustomer(updateCustomerVars);
 
 const { data, isPending, isSuccess, isError, error } = useDeleteCustomer(deleteCustomerVars);
+
+const { data, isPending, isSuccess, isError, error } = useCustomerDeleteEligibility(customerDeleteEligibilityVars);
 
 const { data, isPending, isSuccess, isError, error } = useGetCustomer(getCustomerVars);
 
@@ -32,8 +34,6 @@ const { data, isPending, isSuccess, isError, error } = useCreateProject(createPr
 const { data, isPending, isSuccess, isError, error } = useUpdateProject(updateProjectVars);
 
 const { data, isPending, isSuccess, isError, error } = useDeleteProject(deleteProjectVars);
-
-const { data, isPending, isSuccess, isError, error } = useGetProject(getProjectVars);
 
 ```
 
@@ -72,7 +72,7 @@ If a user is not using a supported framework, they can use the generated SDK dir
 Here's an example of how to use it with the first 5 operations:
 
 ```js
-import { createCustomer, updateCustomer, deleteCustomer, getCustomer, getCustomerByAuthId, listCustomers, createProject, updateProject, deleteProject, getProject } from '@dataconnect/generated';
+import { createCustomer, updateCustomer, deleteCustomer, customerDeleteEligibility, getCustomer, getCustomerByAuthId, listCustomers, createProject, updateProject, deleteProject } from '@dataconnect/generated';
 
 
 // Operation CreateCustomer:  For variables, look at type CreateCustomerVars in ../index.d.ts
@@ -83,6 +83,9 @@ const { data } = await UpdateCustomer(dataConnect, updateCustomerVars);
 
 // Operation DeleteCustomer:  For variables, look at type DeleteCustomerVars in ../index.d.ts
 const { data } = await DeleteCustomer(dataConnect, deleteCustomerVars);
+
+// Operation CustomerDeleteEligibility:  For variables, look at type CustomerDeleteEligibilityVars in ../index.d.ts
+const { data } = await CustomerDeleteEligibility(dataConnect, customerDeleteEligibilityVars);
 
 // Operation GetCustomer:  For variables, look at type GetCustomerVars in ../index.d.ts
 const { data } = await GetCustomer(dataConnect, getCustomerVars);
@@ -101,9 +104,6 @@ const { data } = await UpdateProject(dataConnect, updateProjectVars);
 
 // Operation DeleteProject:  For variables, look at type DeleteProjectVars in ../index.d.ts
 const { data } = await DeleteProject(dataConnect, deleteProjectVars);
-
-// Operation GetProject:  For variables, look at type GetProjectVars in ../index.d.ts
-const { data } = await GetProject(dataConnect, getProjectVars);
 
 
 ```

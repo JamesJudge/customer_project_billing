@@ -28,6 +28,13 @@ function deleteCustomer(dcOrVarsOrOptions, varsOrOptions, options) {
 }
 exports.deleteCustomer = deleteCustomer;
 
+function customerDeleteEligibility(dcOrVarsOrOptions, varsOrOptions, options) {
+  const { dc: dcInstance, vars: inputVars, options: inputOpts} = validateAdminArgs(connectorConfig, dcOrVarsOrOptions, varsOrOptions, options, true, true);
+  dcInstance.useGen(true);
+  return dcInstance.executeQuery('CustomerDeleteEligibility', inputVars, inputOpts);
+}
+exports.customerDeleteEligibility = customerDeleteEligibility;
+
 function getCustomer(dcOrVarsOrOptions, varsOrOptions, options) {
   const { dc: dcInstance, vars: inputVars, options: inputOpts} = validateAdminArgs(connectorConfig, dcOrVarsOrOptions, varsOrOptions, options, true, true);
   dcInstance.useGen(true);

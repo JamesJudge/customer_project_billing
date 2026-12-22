@@ -1,4 +1,4 @@
-const { createCustomerRef, updateCustomerRef, deleteCustomerRef, getCustomerRef, getCustomerByAuthIdRef, listCustomersRef, createProjectRef, updateProjectRef, deleteProjectRef, getProjectRef, listProjectsRef, createMilestoneRef, updateMilestoneRef, deleteMilestoneRef, getMilestoneRef, listMilestonesRef, createTimeEntryRef, updateTimeEntryRef, deleteTimeEntryRef, getTimeEntryRef, listTimeEntriesRef, createInvoiceRef, createInvoiceLineRef, updateInvoiceRef, createPaymentRef, deleteInvoiceRef, getInvoiceRef, listInvoicesRef, myProjectsRef, myMilestonesRef, myInvoicesRef, connectorConfig } = require('../index.cjs.js');
+const { createCustomerRef, updateCustomerRef, deleteCustomerRef, customerDeleteEligibilityRef, getCustomerRef, getCustomerByAuthIdRef, listCustomersRef, createProjectRef, updateProjectRef, deleteProjectRef, getProjectRef, listProjectsRef, createMilestoneRef, updateMilestoneRef, deleteMilestoneRef, getMilestoneRef, listMilestonesRef, createTimeEntryRef, updateTimeEntryRef, deleteTimeEntryRef, getTimeEntryRef, listTimeEntriesRef, createInvoiceRef, createInvoiceLineRef, updateInvoiceRef, createPaymentRef, deleteInvoiceRef, getInvoiceRef, listInvoicesRef, myProjectsRef, myMilestonesRef, myInvoicesRef, connectorConfig } = require('../index.cjs.js');
 const { validateArgs, CallerSdkTypeEnum } = require('firebase/data-connect');
 const { useDataConnectQuery, useDataConnectMutation, validateReactArgs } = require('@tanstack-query-firebase/react/data-connect');
 
@@ -26,6 +26,12 @@ exports.useDeleteCustomer = function useDeleteCustomer(dcOrOptions, options) {
   return useDataConnectMutation(refFactory, inputOpts, CallerSdkTypeEnum.GeneratedReact);
 }
 
+
+exports.useCustomerDeleteEligibility = function useCustomerDeleteEligibility(dcOrVars, varsOrOptions, options) {
+  const { dc: dcInstance, vars: inputVars, options: inputOpts } = validateReactArgs(connectorConfig, dcOrVars, varsOrOptions, options, true, true);
+  const ref = customerDeleteEligibilityRef(dcInstance, inputVars);
+  return useDataConnectQuery(ref, inputOpts, CallerSdkTypeEnum.GeneratedReact);
+}
 
 exports.useGetCustomer = function useGetCustomer(dcOrVars, varsOrOptions, options) {
   const { dc: dcInstance, vars: inputVars, options: inputOpts } = validateReactArgs(connectorConfig, dcOrVars, varsOrOptions, options, true, true);

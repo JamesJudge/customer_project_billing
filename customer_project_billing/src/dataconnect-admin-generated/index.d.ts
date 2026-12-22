@@ -95,6 +95,19 @@ export interface CreateTimeEntryVariables {
   milestoneId?: UUIDString | null;
 }
 
+export interface CustomerDeleteEligibilityData {
+  projects: ({
+    id: UUIDString;
+  } & Project_Key)[];
+  invoices: ({
+    id: UUIDString;
+  } & Invoice_Key)[];
+}
+
+export interface CustomerDeleteEligibilityVariables {
+  id: UUIDString;
+}
+
 export interface Customer_Key {
   id: UUIDString;
   __typename?: 'Customer_Key';
@@ -454,6 +467,11 @@ export function updateCustomer(vars: UpdateCustomerVariables, options?: Operatio
 export function deleteCustomer(dc: DataConnect, vars: DeleteCustomerVariables, options?: OperationOptions): Promise<ExecuteOperationResponse<DeleteCustomerData>>;
 /** Generated Node Admin SDK operation action function for the 'DeleteCustomer' Mutation. Allow users to pass in custom DataConnect instances. */
 export function deleteCustomer(vars: DeleteCustomerVariables, options?: OperationOptions): Promise<ExecuteOperationResponse<DeleteCustomerData>>;
+
+/** Generated Node Admin SDK operation action function for the 'CustomerDeleteEligibility' Query. Allow users to execute without passing in DataConnect. */
+export function customerDeleteEligibility(dc: DataConnect, vars: CustomerDeleteEligibilityVariables, options?: OperationOptions): Promise<ExecuteOperationResponse<CustomerDeleteEligibilityData>>;
+/** Generated Node Admin SDK operation action function for the 'CustomerDeleteEligibility' Query. Allow users to pass in custom DataConnect instances. */
+export function customerDeleteEligibility(vars: CustomerDeleteEligibilityVariables, options?: OperationOptions): Promise<ExecuteOperationResponse<CustomerDeleteEligibilityData>>;
 
 /** Generated Node Admin SDK operation action function for the 'GetCustomer' Query. Allow users to execute without passing in DataConnect. */
 export function getCustomer(dc: DataConnect, vars: GetCustomerVariables, options?: OperationOptions): Promise<ExecuteOperationResponse<GetCustomerData>>;

@@ -1,4 +1,4 @@
-import { createCustomerRef, updateCustomerRef, deleteCustomerRef, getCustomerRef, getCustomerByAuthIdRef, listCustomersRef, createProjectRef, updateProjectRef, deleteProjectRef, getProjectRef, listProjectsRef, createMilestoneRef, updateMilestoneRef, deleteMilestoneRef, getMilestoneRef, listMilestonesRef, createTimeEntryRef, updateTimeEntryRef, deleteTimeEntryRef, getTimeEntryRef, listTimeEntriesRef, createInvoiceRef, createInvoiceLineRef, updateInvoiceRef, createPaymentRef, deleteInvoiceRef, getInvoiceRef, listInvoicesRef, myProjectsRef, myMilestonesRef, myInvoicesRef, connectorConfig } from '../../esm/index.esm.js';
+import { createCustomerRef, updateCustomerRef, deleteCustomerRef, customerDeleteEligibilityRef, getCustomerRef, getCustomerByAuthIdRef, listCustomersRef, createProjectRef, updateProjectRef, deleteProjectRef, getProjectRef, listProjectsRef, createMilestoneRef, updateMilestoneRef, deleteMilestoneRef, getMilestoneRef, listMilestonesRef, createTimeEntryRef, updateTimeEntryRef, deleteTimeEntryRef, getTimeEntryRef, listTimeEntriesRef, createInvoiceRef, createInvoiceLineRef, updateInvoiceRef, createPaymentRef, deleteInvoiceRef, getInvoiceRef, listInvoicesRef, myProjectsRef, myMilestonesRef, myInvoicesRef, connectorConfig } from '../../esm/index.esm.js';
 import { validateArgs, CallerSdkTypeEnum } from 'firebase/data-connect';
 import { useDataConnectQuery, useDataConnectMutation, validateReactArgs } from '@tanstack-query-firebase/react/data-connect';
 
@@ -26,6 +26,12 @@ export function useDeleteCustomer(dcOrOptions, options) {
   return useDataConnectMutation(refFactory, inputOpts, CallerSdkTypeEnum.GeneratedReact);
 }
 
+
+export function useCustomerDeleteEligibility(dcOrVars, varsOrOptions, options) {
+  const { dc: dcInstance, vars: inputVars, options: inputOpts } = validateReactArgs(connectorConfig, dcOrVars, varsOrOptions, options, true, true);
+  const ref = customerDeleteEligibilityRef(dcInstance, inputVars);
+  return useDataConnectQuery(ref, inputOpts, CallerSdkTypeEnum.GeneratedReact);
+}
 
 export function useGetCustomer(dcOrVars, varsOrOptions, options) {
   const { dc: dcInstance, vars: inputVars, options: inputOpts } = validateReactArgs(connectorConfig, dcOrVars, varsOrOptions, options, true, true);

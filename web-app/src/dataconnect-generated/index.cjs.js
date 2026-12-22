@@ -55,6 +55,21 @@ exports.deleteCustomer = function deleteCustomer(dcOrVars, vars) {
 }
 ;
 
+const customerDeleteEligibilityRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'CustomerDeleteEligibility', inputVars);
+}
+customerDeleteEligibilityRef.operationName = 'CustomerDeleteEligibility';
+exports.customerDeleteEligibilityRef = customerDeleteEligibilityRef;
+
+exports.customerDeleteEligibility = function customerDeleteEligibility(dcOrVars, varsOrOptions, options) {
+  
+  const { dc: dcInstance, vars: inputVars, options: inputOpts } = validateArgsWithOptions(connectorConfig, dcOrVars, varsOrOptions, options, true, true);
+  return executeQuery(customerDeleteEligibilityRef(dcInstance, inputVars), inputOpts && { fetchPolicy: inputOpts.fetchPolicy });
+}
+;
+
 const getCustomerRef = (dcOrVars, vars) => {
   const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
   dcInstance._useGeneratedSdk();

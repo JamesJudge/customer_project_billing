@@ -82,6 +82,13 @@ button:disabled { opacity: .65; cursor: wait; }
 .form-actions { display: flex; gap: 8px; align-items: center; }
 .form-actions .primary-button { width: auto; margin: 0; }
 .form-actions button:not(.primary-button) { border: 1px solid #cbd3e1; border-radius: 8px; background: white; color: #172033; padding: 10px 12px; }
+.form-actions .danger-button {
+  margin-left: auto;
+  border-color: #b42318 !important;
+  background: #b42318 !important;
+  color: white !important;
+  font-weight: 700;
+}
 .table-panel { min-width: 0; }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
