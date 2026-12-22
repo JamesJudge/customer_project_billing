@@ -168,6 +168,9 @@ To check the status of a Query, use the `UseQueryResult.status` field. You can a
 To access the data returned by a Query, use the `UseQueryResult.data` field. The data for the `CustomerDeleteEligibility` Query is of type `CustomerDeleteEligibilityData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
 ```javascript
 export interface CustomerDeleteEligibilityData {
+  customer?: {
+    authId: string;
+  };
   projects: ({
     id: UUIDString;
   } & Project_Key)[];
@@ -222,6 +225,7 @@ export default function CustomerDeleteEligibilityComponent() {
 
   // If the Query is successful, you can access the data returned using the `UseQueryResult.data` field.
   if (query.isSuccess) {
+    console.log(query.data.customer);
     console.log(query.data.projects);
     console.log(query.data.invoices);
   }

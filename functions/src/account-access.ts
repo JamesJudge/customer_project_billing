@@ -7,6 +7,7 @@ import {
   customerDeleteEligibility,
   deleteCustomer,
   getCustomerByAuthId,
+  listCustomers,
   updateCustomer,
 } from "@dataconnect/admin-generated";
 
@@ -74,5 +75,31 @@ export const deleteCustomerIfUnreferenced = onCall(async (request) => {
     );
   }
   await deleteCustomer(dataConnect, {id: customerId});
+  const authId = eligibility.data.customer?.authId;
+  if (authId) {
+    await getAuth().deleteUser(authId).catch((error) => {
+      if (error?.code !== "auth/user-not-found") throw error;
+    });
+  }
   return {deleted: true};
+});
+
+export const cleanupOrphanCustomerAccounts = onCall(async (request) => {
+  requireStaff(request);
+  const customerResponse = await listCustomers(dataConnect);
+  const linkedIds = new Set(
+    customerResponse.data.customers.map((customer) => customer.authId)
+  );
+  const deleted: string[] = [];
+  let pageToken: string | undefined;
+  do {
+    const page = await getAuth().listUsers(1000, pageToken);
+    for (const user of page.users) {
+      if (user.customClaims?.staff === true || linkedIds.has(user.uid)) continue;
+      await getAuth().deleteUser(user.uid);
+      deleted.push(user.uid);
+    }
+    pageToken = page.pageToken;
+  } while (pageToken);
+  return {deletedCount: deleted.length, deleted};
 });

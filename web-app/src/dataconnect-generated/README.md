@@ -132,6 +132,9 @@ Recall that executing the `CustomerDeleteEligibility` query returns a `QueryProm
 The `data` property is an object of type `CustomerDeleteEligibilityData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
 ```typescript
 export interface CustomerDeleteEligibilityData {
+  customer?: {
+    authId: string;
+  };
   projects: ({
     id: UUIDString;
   } & Project_Key)[];
@@ -161,12 +164,14 @@ const { data } = await customerDeleteEligibility({ id: ..., });
 const dataConnect = getDataConnect(connectorConfig);
 const { data } = await customerDeleteEligibility(dataConnect, customerDeleteEligibilityVars);
 
+console.log(data.customer);
 console.log(data.projects);
 console.log(data.invoices);
 
 // Or, you can use the `Promise` API.
 customerDeleteEligibility(customerDeleteEligibilityVars).then((response) => {
   const data = response.data;
+  console.log(data.customer);
   console.log(data.projects);
   console.log(data.invoices);
 });
@@ -196,12 +201,14 @@ const ref = customerDeleteEligibilityRef(dataConnect, customerDeleteEligibilityV
 // You can use the `await` keyword to wait for the promise to resolve.
 const { data } = await executeQuery(ref);
 
+console.log(data.customer);
 console.log(data.projects);
 console.log(data.invoices);
 
 // Or, you can use the `Promise` API.
 executeQuery(ref).then((response) => {
   const data = response.data;
+  console.log(data.customer);
   console.log(data.projects);
   console.log(data.invoices);
 });

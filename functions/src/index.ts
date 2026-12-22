@@ -32,6 +32,7 @@ export {
   deleteCustomerIfUnreferenced,
   linkCustomerAccount,
   setStaffClaim,
+  cleanupOrphanCustomerAccounts,
 } from "./account-access";
 export {
   clearForcePasswordChange,

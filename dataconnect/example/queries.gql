@@ -17,6 +17,9 @@ mutation DeleteCustomer($id: UUID!) @auth(level: USER) {
 }
 
 query CustomerDeleteEligibility($id: UUID!) @auth(level: NO_ACCESS) {
+  customer(id: $id) {
+    authId
+  }
   projects(where: { customerId: { eq: $id } }) {
     id
   }

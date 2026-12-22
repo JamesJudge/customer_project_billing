@@ -96,6 +96,9 @@ export interface CreateTimeEntryVariables {
 }
 
 export interface CustomerDeleteEligibilityData {
+  customer?: {
+    authId: string;
+  };
   projects: ({
     id: UUIDString;
   } & Project_Key)[];
