@@ -146,6 +146,26 @@ th { color: #667085; font-size: 12px; text-transform: uppercase; letter-spacing:
 .customer-timeline-item { grid-template-columns: 16px 1fr; }
 
 .staff-action-buttons { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.icon-button {
+  width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  padding: 6px;
+  color: #3157d5;
+  border: 1px solid #cbd3e1;
+  border-radius: 7px;
+  background: white;
+}
+.icon-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .staff-action-buttons .icon-button {
   width: 32px;
   height: 32px;
