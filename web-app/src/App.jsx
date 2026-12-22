@@ -95,23 +95,6 @@ function Login({ onMessage }) {
     }
   }
 
-  async function removeCustomer() {
-    if (!editingId) return
-    const customer = customers.find((item) => item.id === editingId)
-    if (!window.confirm(`Delete ${customer?.name || 'this customer'}? This cannot be undone.`)) return
-    setBusy(true)
-    setError('')
-    try {
-      await httpsCallable(functions, 'deleteCustomerIfUnreferenced')({customerId: editingId})
-      closeModal()
-      await load()
-    } catch (deleteError) {
-      setError(deleteError.message)
-    } finally {
-      setBusy(false)
-    }
-  }
-
   return (
     <main className="login-page">
       <section className="login-card">
@@ -260,6 +243,23 @@ function CustomersPage() {
       await load()
     } catch (submitError) {
       setError(submitError.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function removeCustomer() {
+    if (!editingId) return
+    const customer = customers.find((item) => item.id === editingId)
+    if (!window.confirm(`Delete ${customer?.name || 'this customer'}? This cannot be undone.`)) return
+    setBusy(true)
+    setError('')
+    try {
+      await httpsCallable(functions, 'deleteCustomerIfUnreferenced')({customerId: editingId})
+      closeModal()
+      await load()
+    } catch (deleteError) {
+      setError(deleteError.message)
     } finally {
       setBusy(false)
     }
